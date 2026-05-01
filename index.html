@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zest & Flow — Premium Juice Experience</title>
+    <meta name="description"
+        content="Zest & Flow — Discover the freshest, most vibrant juice blends crafted for an extraordinary taste experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">🍊</span>
+                <span class="logo-text">Zest & Flow</span>
+            </a>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+                <a href="#" class="nav-link" id="menu-nav-link">Menu</a>
+                <a href="#flavours" class="nav-link" data-section="flavours">Flavours</a>
+                <a href="#team" class="nav-link" data-section="team">Team</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </div>
+            <div class="nav-right">
+                <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 01-8 0" />
+                    </svg>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <a href="#hero" class="mobile-link" data-section="hero">Home</a>
+        <a href="#" class="mobile-link" id="menu-mobile-link">Menu</a>
+        <a href="#flavours" class="mobile-link" data-section="flavours">Flavours</a>
+        <a href="#team" class="mobile-link" data-section="team">Team</a>
+        <a href="#contact" class="mobile-link" data-section="contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section hero-section">
+        <div class="video-container">
+            <video id="hero-video" autoplay muted loop playsinline>
+                <source src="Updated_transition_prompt_202602241247_ll59z.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" id="hero-badge">PREMIUM COLD-PRESSED</div>
+            <h1 id="hero-title" class="hero-title">
+                <span class="title-line">Experience</span>
+                <span class="title-line gradient-text">Pure Energy</span>
+            </h1>
+            <p id="hero-subtitle" class="hero-subtitle">Handcrafted juice blends made from nature's finest ingredients.
+                Feel the zest, ride the flow.</p>
+            <div class="hero-actions">
+                <a href="#flavours" class="btn btn-primary" id="btn-explore">
+                    <span>Explore Flavours</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-outline" id="btn-contact">Get In Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Choose Your Flavour Section -->
+    <section id="flavours" class="section flavours-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag" id="flavour-tag">Our Collection</span>
+                <h2 class="section-title" id="flavour-title">Choose Your <span class="gradient-text">Flavour</span></h2>
+                <p class="section-desc" id="flavour-desc">Each blend is a masterpiece — cold-pressed, never heated,
+                    bursting with vitamins and natural goodness.</p>
+            </div>
+
+            <div class="flavour-grid" id="flavour-grid">
+                <!-- Citrus Sunrise -->
+                <div class="flavour-card" id="flavour-citrus" data-color="#FF6B35" data-hue="20">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🍊</div>
+                        <div class="card-badge">BESTSELLER</div>
+                        <h3 class="card-title">Citrus Sunrise</h3>
+                        <p class="card-desc">A vibrant blend of Valencia oranges, blood orange, and a hint of turmeric
+                            for a golden morning boost.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">120</span></div>
+                            <div class="detail"><span class="detail-label">Vitamin C</span><span
+                                    class="detail-value">200%</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">18g</span></div>
+                        </div>
+                        <div class="card-price">$8.99</div>
+                        <button class="btn btn-card" data-flavour="Citrus Sunrise">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Berry Fusion -->
+                <div class="flavour-card" id="flavour-berry" data-color="#8B5CF6" data-hue="260">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🫐</div>
+                        <div class="card-badge new">NEW</div>
+                        <h3 class="card-title">Berry Fusion</h3>
+                        <p class="card-desc">Wild blueberries, açaí, and pomegranate create an antioxidant-rich
+                            superfruit experience.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">95</span></div>
+                            <div class="detail"><span class="detail-label">Antioxidants</span><span
+                                    class="detail-value">High</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">14g</span></div>
+                        </div>
+                        <div class="card-price">$9.49</div>
+                        <button class="btn btn-card" data-flavour="Berry Fusion">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Tropical Wave -->
+                <div class="flavour-card" id="flavour-tropical" data-color="#06D6A0" data-hue="160">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🥭</div>
+                        <div class="card-badge">POPULAR</div>
+                        <h3 class="card-title">Tropical Wave</h3>
+                        <p class="card-desc">Mango, passion fruit, and coconut water merge into a tropical paradise in
+                            every sip.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">110</span></div>
+                            <div class="detail"><span class="detail-label">Vitamin A</span><span
+                                    class="detail-value">150%</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">20g</span></div>
+                        </div>
+                        <div class="card-price">$8.99</div>
+                        <button class="btn btn-card" data-flavour="Tropical Wave">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Green Vitality -->
+                <div class="flavour-card" id="flavour-green" data-color="#22C55E" data-hue="142">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🥝</div>
+                        <div class="card-badge">DETOX</div>
+                        <h3 class="card-title">Green Vitality</h3>
+                        <p class="card-desc">Kale, green apple, cucumber, and ginger — a revitalizing cleanse that
+                            tastes incredible.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">75</span></div>
+                            <div class="detail"><span class="detail-label">Iron</span><span
+                                    class="detail-value">30%</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">10g</span></div>
+                        </div>
+                        <div class="card-price">$9.99</div>
+                        <button class="btn btn-card" data-flavour="Green Vitality">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Watermelon Chill -->
+                <div class="flavour-card" id="flavour-watermelon" data-color="#EF4444" data-hue="0">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🍉</div>
+                        <div class="card-badge">SUMMER</div>
+                        <h3 class="card-title">Watermelon Chill</h3>
+                        <p class="card-desc">Fresh watermelon, mint, and a squeeze of lime — the ultimate refresher on a
+                            hot day.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">85</span></div>
+                            <div class="detail"><span class="detail-label">Hydration</span><span
+                                    class="detail-value">92%</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">16g</span></div>
+                        </div>
+                        <div class="card-price">$7.99</div>
+                        <button class="btn btn-card" data-flavour="Watermelon Chill">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Golden Glow -->
+                <div class="flavour-card" id="flavour-golden" data-color="#F59E0B" data-hue="38">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <div class="card-icon">🍋</div>
+                        <div class="card-badge">IMMUNITY</div>
+                        <h3 class="card-title">Golden Glow</h3>
+                        <p class="card-desc">Pineapple, lemon, turmeric, and black pepper — a potent immunity-boosting
+                            golden elixir.</p>
+                        <div class="card-details">
+                            <div class="detail"><span class="detail-label">Calories</span><span
+                                    class="detail-value">100</span></div>
+                            <div class="detail"><span class="detail-label">Vitamin D</span><span
+                                    class="detail-value">80%</span></div>
+                            <div class="detail"><span class="detail-label">Sugar</span><span
+                                    class="detail-value">15g</span></div>
+                        </div>
+                        <div class="card-price">$9.49</div>
+                        <button class="btn btn-card" data-flavour="Golden Glow">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section id="team" class="section team-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag" id="team-tag">The People</span>
+                <h2 class="section-title" id="team-title">Meet Our <span class="gradient-text">Team</span></h2>
+                <p class="section-desc" id="team-desc">Passionate creators, nutrition experts, and flavour artists
+                    dedicated to crafting your perfect blend.</p>
+            </div>
+
+            <div class="team-grid" id="team-grid">
+                <div class="team-card" id="team-member-1">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder" style="--accent: #FF6B35;">
+                            <span>SA</span>
+                        </div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h3 class="team-name">Sofia Alvarez</h3>
+                    <p class="team-role">Founder & CEO</p>
+                    <p class="team-bio">Former nutritionist turned entrepreneur. Sofia's vision of making premium juice
+                        accessible started in her kitchen.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+
+                <div class="team-card" id="team-member-2">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder" style="--accent: #8B5CF6;">
+                            <span>MK</span>
+                        </div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h3 class="team-name">Marcus Kim</h3>
+                    <p class="team-role">Head of R&D</p>
+                    <p class="team-bio">A food scientist with 12 years in beverage innovation, Marcus ensures every
+                        blend hits perfection.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+
+                <div class="team-card" id="team-member-3">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder" style="--accent: #06D6A0;">
+                            <span>LP</span>
+                        </div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h3 class="team-name">Luna Patel</h3>
+                    <p class="team-role">Creative Director</p>
+                    <p class="team-bio">Luna brings every flavour to life through bold visuals and immersive brand
+                        experiences.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+
+                <div class="team-card" id="team-member-4">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder" style="--accent: #F59E0B;">
+                            <span>JT</span>
+                        </div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h3 class="team-name">James Torres</h3>
+                    <p class="team-role">Supply Chain Lead</p>
+                    <p class="team-bio">James sources the freshest organic produce from sustainable farms worldwide.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contact-form">
+                    <div class="form-heading">
+                        <h3>Send us a Message</h3>
+                        <p>We'll get back to you within 24 hours.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-name">Your Name</label>
+                        <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-email">Your Email</label>
+                        <input type="email" id="form-email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-subject">Subject</label>
+                        <select id="form-subject" name="subject" required>
+                            <option value="" disabled selected>Select a topic</option>
+                            <option value="order">Order Inquiry</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="wholesale">Wholesale</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-message">Message</label>
+                        <textarea id="form-message" name="message" rows="5" placeholder="Tell us what's on your mind..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" id="btn-submit">
+                        <span>Send Message</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="contact-info">
+                    <span class="section-tag" id="contact-tag">Get In Touch</span>
+                    <h2 class="section-title" id="contact-title">Let's <span class="gradient-text">Connect</span></h2>
+                    <p class="section-desc" id="contact-desc">Have a question, partnership idea, or just want to say
+                        hello? We'd love to hear from you.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item" id="contact-email">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <span class="contact-label">Email Us</span>
+                                <a href="mailto:hello@zestandflow.com">hello@zestandflow.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item" id="contact-phone">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <span class="contact-label">Call Us</span>
+                                <a href="tel:+18005559876">+1 (800) 555-9876</a>
+                            </div>
+                        </div>
+                        <div class="contact-item" id="contact-location">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <span class="contact-label">Address</span>
+                                <span>Pakistan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍊</span>
+                    <span class="logo-text">Zest & Flow</span>
+                    <p class="footer-tagline">Pure energy in every drop.</p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <a href="#flavours">Flavours</a>
+                        <a href="#team">Our Team</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Follow</h4>
+                        <a href="#">Instagram</a>
+                        <a href="#">TikTok</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span class="footer-brand-highlight">Zest & Flow</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Cart Sidebar -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Order</h3>
+            <button id="cart-close" class="cart-close" aria-label="Close cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <div id="cart-empty" class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+                <span>Add some flavours to get started!</span>
+            </div>
+        </div>
+        <div id="cart-footer" class="cart-footer hidden">
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Delivery</span><span class="free-tag">FREE</span></div>
+                <div class="summary-row total"><span>Total</span><span id="cart-total">$0.00</span></div>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-checkout">
+                <span>Place Order</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+            <button id="clear-cart-btn" class="btn-clear">Clear Cart</button>
+        </div>
+    </aside>
+
+    <!-- Order Success Modal -->
+    <div id="order-modal" class="order-modal">
+        <div class="order-modal-content">
+            <div class="order-success-icon">🎉</div>
+            <h3>Order Placed!</h3>
+            <p>Your juices are on the way. Thank you for choosing Zest & Flow!</p>
+            <div id="order-summary-list" class="order-summary-list"></div>
+            <div id="order-total-display" class="order-total-display"></div>
+            <button id="order-modal-close" class="btn btn-primary btn-checkout" style="margin-top:20px;">Done</button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="product-modal">
+        <div class="product-modal-content">
+            <div class="product-modal-header">
+                <button id="product-modal-close" class="product-modal-close">&times;</button>
+                <div id="product-modal-icon" class="product-modal-icon"></div>
+                <div id="product-modal-badge" class="product-modal-badge"></div>
+                <h3 id="product-modal-name" class="product-modal-name"></h3>
+                <p id="product-modal-desc" class="product-modal-desc"></p>
+            </div>
+            <div class="product-modal-body">
+                <div id="product-modal-details" class="product-modal-details"></div>
+                <div id="product-modal-price" class="product-modal-price"></div>
+                <div class="product-modal-qty">
+                    <button class="cart-qty-btn" id="pm-qty-minus">-</button>
+                    <span class="cart-qty" id="pm-qty">1</span>
+                    <button class="cart-qty-btn" id="pm-qty-plus">+</button>
+                </div>
+                <div class="product-modal-actions">
+                    <button id="pm-add-cart" class="btn-add-cart">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        <span>Add to Cart</span>
+                    </button>
+                    <button id="pm-buy-now" class="btn-buy-now">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        <span>Buy Now</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Page Overlay -->
+    <div id="menu-page" class="menu-page">
+        <div class="menu-page-inner">
+            <div class="menu-hero">
+                <span class="section-tag">Full Menu</span>
+                <h1>Our <span class="gradient-text">Menu</span></h1>
+                <p>Explore our complete collection of handcrafted cold-pressed juices, each made with love and the freshest ingredients.</p>
+            </div>
+            <div class="menu-filters">
+                <button class="menu-filter-btn active" data-filter="all">All</button>
+                <button class="menu-filter-btn" data-filter="bestseller">Bestsellers</button>
+                <button class="menu-filter-btn" data-filter="new">New</button>
+                <button class="menu-filter-btn" data-filter="detox">Wellness</button>
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+        </div>
+    </div>
+    <button id="menu-close-btn" class="menu-close-btn">&times;</button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chat-widget" class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle" aria-label="Open chat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+        </button>
+        <div id="chat-panel" class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">🍊</div>
+                    <div>
+                        <h4 class="chat-title">Juice Assistant</h4>
+                        <span class="chat-status">Online</span>
+                    </div>
+                </div>
+                <button id="chat-close" class="chat-close" aria-label="Close chat">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-message bot">
+                    <div class="chat-bubble">Hey there! 👋 I'm your Zest &amp; Flow assistant. Ask me about flavours, recommendations, or orders!</div>
+                </div>
+            </div>
+            <div id="chat-suggestions" class="chat-suggestions">
+                <button class="chat-chip" data-msg="Suggest a flavour">Suggest a flavour</button>
+                <button class="chat-chip" data-msg="Low sugar options?">Low sugar</button>
+                <button class="chat-chip" data-msg="Bestsellers">Bestsellers</button>
+                <button class="chat-chip" data-msg="Delivery info">Delivery</button>
+            </div>
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off">
+                <button type="submit" class="chat-send" aria-label="Send">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Three.js for 3D background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
